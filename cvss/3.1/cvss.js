@@ -251,9 +251,17 @@
             });
         });
 
-        var initial = location.hash ? location.hash.slice(1) : '';
-        if (initial) { try { initial = decodeURIComponent(initial); } catch (e) {} applyVector(initial); }
+        window.addEventListener('hashchange', applyHash);
 
-        update();
+        applyHash();
     });
+
+    function applyHash() {
+        var h = location.hash ? location.hash.slice(1) : '';
+        if (h) { try { h = decodeURIComponent(h); } catch (e) {} }
+        sel = {};
+        document.querySelectorAll('.options input[type="radio"]').forEach(function (r) { r.checked = false; });
+        if (h) { applyVector(h); }
+        update();
+    }
 })();
