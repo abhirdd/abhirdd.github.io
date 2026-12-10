@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVSS v3.1 Calculator</title>
+<meta name="description" content="Kalkulator skor dasar CVSS v3.1 yang modern dan mudah digunakan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L4 5v6c0 5.04 3.26 9.44 8 10.72C16.74 20.44 20 16.04 20 11V5l-8-3z' fill='%23dc2626'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="cvss.css">
+</head>
+<body>
+
+<main class="main">
+
+  <section class="result" aria-label="Hasil Skor">
+    <div class="result-left">
+      <div class="result-label">CVSS v3.1 Score</div>
+      <div class="score-row">
+        <span class="score" id="score" title="Klik untuk menyalin vektor">&mdash;</span>
+        <span class="score-max">/ 10</span>
+        <span class="severity" id="severity">Incomplete</span>
+      </div>
+      <div class="gauge" aria-hidden="true"><div class="gauge-fill" id="gaugeFill"></div></div>
+    </div>
+    <div class="result-right">
+      <div class="vector-label">Common Vulnerability Scoring System (CVSS) v3.1 Score</div>
+      <div class="vector-row">
+        <code class="vector" id="vector">CVSS:3.1/AV:_/AC:_/PR:_/UI:_/S:_/C:_/I:_/A:_</code>
+        <button class="btn btn-vector" id="copyBtn" type="button" title="Salin vektor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Salin</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics" id="metrics" aria-label="Metrik Dasar"></section>
+
+</main>
+
+<script src="cvss.js"></script>
+</body>
+</html>
