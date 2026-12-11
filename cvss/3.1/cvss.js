@@ -34,10 +34,10 @@
 
     var METRICS = [
         { key: 'AV', en: 'Attack Vector', id: 'Vektor Serangan', options: [
-            { v: 'N', en: 'Network', id: 'Jaringan', ic: 'globe', level: 'critical', descEn: 'Remotely exploitable over the network.', desc: 'Bisa diserang dari jaringan / internet.' },
-            { v: 'A', en: 'Adjacent', id: 'Berdekatan', ic: 'wifi', level: 'high', descEn: 'Must be on the same network.', desc: 'Harus di jaringan yang sama.' },
+            { v: 'N', en: 'Network', id: 'Jaringan', ic: 'globe', level: 'critical', descEn: 'Can be attacked from the internet.', desc: 'Bisa diserang dari internet.' },
+            { v: 'A', en: 'Adjacent', id: 'Berdekatan', ic: 'wifi', level: 'high', descEn: 'Must be on the same internal network.', desc: 'Harus di jaringan internal yang sama.' },
             { v: 'L', en: 'Local', id: 'Lokal', ic: 'monitor', level: 'medium', descEn: 'Via system login (local / SSH), not physical.', desc: 'Lewat login sistem (lokal / SSH), bukan fisik.' },
-            { v: 'P', en: 'Physical', id: 'Fisik', ic: 'cpu', level: 'low', descEn: 'Requires physical manipulation (e.g., USB).', desc: 'Butuh manipulasi fisik (mis. USB, dll).' }
+            { v: 'P', en: 'Physical', id: 'Fisik', ic: 'cpu', level: 'low', descEn: 'Requires direct physical access (e.g., server).', desc: 'Butuh akses fisik langsung (mis. server).' }
         ]},
         { key: 'AC', en: 'Attack Complexity', id: 'Kompleksitas Serangan', options: [
             { v: 'L', en: 'Low', id: 'Rendah', ic: 'zap', level: 'critical', descEn: 'No special conditions, so the attacker can succeed repeatedly.', desc: 'Tidak butuh kondisi khusus sehingga penyerang bisa berhasil berulang kali.' },
@@ -49,8 +49,8 @@
             { v: 'H', en: 'High', id: 'Tinggi', ic: 'key', level: 'low', descEn: 'Admin / root account.', desc: 'Akun admin / root.' }
         ]},
         { key: 'UI', en: 'User Interaction', id: 'Interaksi Pengguna', options: [
-            { v: 'N', en: 'None', id: 'Tanpa', ic: 'play', level: 'critical', descEn: 'No user interaction.', desc: 'Tanpa interaksi pengguna.' },
-            { v: 'R', en: 'Required', id: 'Dibutuhkan', ic: 'cursor', level: 'low', descEn: 'User must click / open.', desc: 'Pengguna harus klik / buka.' }
+            { v: 'N', en: 'None', id: 'Tanpa', ic: 'play', level: 'critical', descEn: 'No other user interaction.', desc: 'Tanpa interaksi pengguna lain.' },
+            { v: 'R', en: 'Required', id: 'Dibutuhkan', ic: 'cursor', level: 'low', descEn: 'Requires interaction from other users (e.g., click)', desc: 'Membutuhkan interaksi pengguna lain (mis. click)' }
         ]},
         { key: 'S', en: 'Scope', id: 'Cakupan', options: [
             { v: 'C', en: 'Changed', id: 'Berubah', ic: 'expand', level: 'critical', descEn: 'May spread to other components.', desc: 'Bisa menyebar ke komponen lain.' },
@@ -141,7 +141,7 @@
         var html = '';
         METRICS.forEach(function (m) {
             html += '<div class="metric" data-key="' + m.key + '">';
-            html += '<div class="metric-head"><span class="metric-icon">' + isvg(GIC[m.key], 18) + '</span>';
+            html += '<div class="metric-head">';
             html += '<div class="metric-title"><span class="metric-name">' + m.en + '</span>';
             html += '<span class="metric-sub">' + m.id + '<em>' + m.key + '</em></span></div></div>';
             html += '<div class="options">';
