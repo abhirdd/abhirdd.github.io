@@ -16,7 +16,7 @@
     <div class="result-left">
       <div class="result-label">CVSS Score V3.1</div>
       <div class="score-row">
-        <span class="score" id="score" title="Klik untuk menyalin vektor">&mdash;</span>
+        <span class="score" id="score">&mdash;</span>
         <span class="score-max">/ 10</span>
         <span class="severity" id="severity">Incomplete</span>
       </div>
@@ -25,11 +25,15 @@
     <div class="result-right">
       <div class="vector-label">Common Vulnerability Scoring System (CVSS) Score V3.1 Based on FIRST.org Standards.</div>
       <div class="vector-row">
-        <code class="vector" id="vector">CVSS:3.1/AV:_/AC:_/PR:_/UI:_/S:_/C:_/I:_/A:_</code>
-        <button class="btn btn-vector" id="copyBtn" type="button" title="Salin vektor">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span>Salin</span>
-        </button>
+        <input class="vector" id="vector" type="text" value="CVSS:3.1/AV:_/AC:_/PR:_/UI:_/S:_/C:_/I:_/A:_" spellcheck="false" autocomplete="off" placeholder="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N">
+      </div>
+      <div class="rating-ref" aria-label="Severity Rating">
+        <span class="rating-ref-head">Severity Rating</span>
+        <span class="rr-chip lvl-critical">Critical 9.0 - 10.0</span>
+        <span class="rr-chip lvl-high">High 7.0 - 8.9</span>
+        <span class="rr-chip lvl-medium">Medium 4.0 - 6.9</span>
+        <span class="rr-chip lvl-low">Low 0.1 - 3.9</span>
+        <span class="rr-chip lvl-none">None 0.0</span>
       </div>
     </div>
   </section>
