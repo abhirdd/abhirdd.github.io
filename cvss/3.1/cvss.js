@@ -172,7 +172,7 @@
         var scoreEl = document.getElementById('score');
         var sevEl = document.getElementById('severity');
         var fillEl = document.getElementById('gaugeFill');
-        document.getElementById('vector').textContent = vec;
+        document.getElementById('vector').value = vec;
 
         if (score === null) {
             scoreEl.textContent = '\u2014';
@@ -207,18 +207,6 @@
         });
     }
 
-    function copyText(text, cb) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(cb, cb);
-        } else {
-            var ta = document.createElement('textarea');
-            ta.value = text; document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(ta);
-            cb();
-        }
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
         render();
 
@@ -228,27 +216,17 @@
             update();
         });
 
-        var copyBtn = document.getElementById('copyBtn');
-        copyBtn.addEventListener('click', function () {
-            copyText(buildVector(), function () {
-                var span = copyBtn.querySelector('span');
-                copyBtn.classList.add('copied');
-                span.textContent = 'Tersalin!';
-                setTimeout(function () {
-                    copyBtn.classList.remove('copied');
-                    span.textContent = 'Salin';
-                }, 1300);
-            });
-        });
-
-        document.getElementById('score').addEventListener('click', function () {
-            var vec = buildVector();
-            copyText(vec, function () {
-                var v = document.getElementById('vector');
-                v.textContent = '\u2713 Tersalin!';
-                v.style.color = '#34d399';
-                setTimeout(function () { v.style.color = ''; v.textContent = vec; }, 1200);
-            });
+        var vecField = document.getElementById('vector');
+        function applyVectorInput() {
+            var raw = vecField.value.trim();
+            sel = {};
+            document.querySelectorAll('.options input[type="radio"]').forEach(function (r) { r.checked = false; });
+            if (raw) { applyVector(raw); }
+            update();
+        }
+        vecField.addEventListener('change', applyVectorInput);
+        vecField.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { applyVectorInput(); vecField.blur(); }
         });
 
         window.addEventListener('hashchange', applyHash);
